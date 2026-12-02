@@ -1,0 +1,119 @@
+<svg viewBox="0 0 900 240" width="900" height="240" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#030812" />
+      <stop offset="50%" stop-color="#071324" />
+      <stop offset="100%" stop-color="#020617" />
+    </linearGradient>
+
+    <linearGradient id="nodeBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0.4" />
+    </linearGradient>
+
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <style>
+    .flow-line {
+      stroke-dasharray: 8 6;
+      animation: flow 1.2s linear infinite;
+    }
+    .feedback-line {
+      stroke-dasharray: 6 6;
+      animation: flowReverse 1.8s linear infinite;
+    }
+    .pulse-dot {
+      animation: pulse 2s ease-in-out infinite;
+    }
+    .pulse-dot-delay {
+      animation: pulse 2s ease-in-out 0.7s infinite;
+    }
+    .title-txt {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      fill: #38bdf8;
+      letter-spacing: 2px;
+    }
+    .node-title {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      fill: #f8fafc;
+    }
+    .node-sub {
+      font-family: 'Consolas', monospace;
+      font-size: 10.5px;
+      fill: #94a3b8;
+    }
+    @keyframes flow {
+      to { stroke-dashoffset: -28; }
+    }
+    @keyframes flowReverse {
+      to { stroke-dashoffset: 24; }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 1; }
+    }
+  </style>
+
+  
+  <rect width="900" height="240" rx="14" fill="url(#bgGrad)" stroke="#1e293b" stroke-width="1.5" />
+
+  
+  <circle cx="32" cy="28" r="4" fill="#38bdf8" class="pulse-dot" filter="url(#glow)" />
+  <text x="46" y="32" class="title-txt">AGENTIC RAG ARCHITECTURE // LIVE PIPELINE</text>
+
+  
+  <line x1="195" y1="115" x2="265" y2="115" stroke="#38bdf8" stroke-width="2" class="flow-line" filter="url(#glow)" />
+  <line x1="435" y1="115" x2="505" y2="115" stroke="#818cf8" stroke-width="2" class="flow-line" filter="url(#glow)" />
+  <line x1="675" y1="115" x2="730" y2="115" stroke="#38bdf8" stroke-width="2" class="flow-line" filter="url(#glow)" />
+
+  
+  <path d="M 590 155 C 590 198, 350 198, 350 155" fill="none" stroke="#0ea5e9" stroke-width="1.5" opacity="0.65" class="feedback-line" />
+  <text x="470" y="205" text-anchor="middle" fill="#7dd3fc" font-family="monospace" font-size="10" letter-spacing="1.5">↻ SELF-REFLECTION &amp; MEMORY LOOP</text>
+
+  
+  <g transform="translate(35, 75)">
+    <rect width="160" height="80" rx="10" fill="#0b1526" stroke="url(#nodeBorder)" stroke-width="1.2" />
+    <circle cx="18" cy="22" r="3" fill="#38bdf8" class="pulse-dot" />
+    <text x="30" y="26" class="node-title">01. Context</text>
+    <text x="16" y="48" class="node-sub">• Multimodal Input</text>
+    <text x="16" y="64" class="node-sub">• Intent Routing</text>
+  </g>
+
+  
+  <g transform="translate(265, 75)">
+    <rect width="170" height="80" rx="10" fill="#0b1526" stroke="url(#nodeBorder)" stroke-width="1.2" />
+    <circle cx="18" cy="22" r="3" fill="#818cf8" class="pulse-dot-delay" />
+    <text x="30" y="26" class="node-title">02. Hybrid RAG</text>
+    <text x="16" y="48" class="node-sub">• Vector + BM25</text>
+    <text x="16" y="64" class="node-sub">• Reranking Engine</text>
+  </g>
+
+  
+  <g transform="translate(505, 75)">
+    <rect width="170" height="80" rx="10" fill="#0b1526" stroke="#38bdf8" stroke-width="1.5" filter="url(#glow)" />
+    <circle cx="18" cy="22" r="3" fill="#38bdf8" class="pulse-dot" />
+    <text x="30" y="26" class="node-title">03. Multi-Agents</text>
+    <text x="16" y="48" class="node-sub">• LangGraph State</text>
+    <text x="16" y="64" class="node-sub">• Tool Execution</text>
+  </g>
+
+  
+  <g transform="translate(730, 75)">
+    <rect width="135" height="80" rx="10" fill="#0b1526" stroke="url(#nodeBorder)" stroke-width="1.2" />
+    <circle cx="18" cy="22" r="3" fill="#34d399" class="pulse-dot-delay" />
+    <text x="30" y="26" class="node-title">04. LLMs</text>
+    <text x="16" y="48" class="node-sub">• Fine-Tuning</text>
+    <text x="16" y="64" class="node-sub">• Local GGUF</text>
+  </g>
+</svg>
