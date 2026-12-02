@@ -1,0 +1,72 @@
+<svg viewBox="0 0 900 220" width="900" height="220" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="coreBg" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#0a192f" />
+      <stop offset="100%" stop-color="#020617" />
+    </radialGradient>
+    <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.9" />
+      <stop offset="40%" stop-color="#0284c7" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+    <filter id="neon" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <style>
+    .orbit-1 { transform-origin: 450px 110px; animation: spin 12s linear infinite; }
+    .orbit-2 { transform-origin: 450px 110px; animation: spinReverse 18s linear infinite; }
+    .orbit-3 { transform-origin: 450px 110px; animation: spin 25s linear infinite; }
+    .core-pulse { transform-origin: 450px 110px; animation: pulse 3s ease-in-out infinite; }
+    .scan-line { animation: scan 4s ease-in-out infinite; }
+
+    @keyframes spin { 100% { transform: rotate(360deg); } }
+    @keyframes spinReverse { 100% { transform: rotate(-360deg); } }
+    @keyframes pulse {
+      0%, 100% { transform: scale(0.95); opacity: 0.85; }
+      50% { transform: scale(1.1); opacity: 1; }
+    }
+    @keyframes scan {
+      0%, 100% { opacity: 0.2; }
+      50% { opacity: 0.8; }
+    }
+  </style>
+
+  <rect width="900" height="220" rx="14" fill="url(#coreBg)" stroke="#1e293b" stroke-width="1.5" />
+  
+  <g stroke="#0ea5e9" stroke-width="1" opacity="0.25" class="scan-line">
+    <line x1="60" y1="110" x2="310" y2="110" stroke-dasharray="4 4" />
+    <line x1="590" y1="110" x2="840" y2="110" stroke-dasharray="4 4" />
+    <rect x="110" y="65" width="90" height="90" rx="8" fill="none" />
+    <rect x="700" y="65" width="90" height="90" rx="8" fill="none" />
+  </g>
+
+  <circle cx="450" cy="110" r="85" fill="url(#coreGlow)" class="core-pulse" />
+
+  <g class="orbit-1">
+    <circle cx="450" cy="110" r="42" fill="none" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="18 8" />
+    <circle cx="492" cy="110" r="3.5" fill="#e0f2fe" filter="url(#neon)" />
+  </g>
+
+  <g class="orbit-2">
+    <circle cx="450" cy="110" r="62" fill="none" stroke="#818cf8" stroke-width="1" stroke-dasharray="30 12 6 12" />
+    <circle cx="388" cy="110" r="3" fill="#a5b4fc" filter="url(#neon)" />
+    <circle cx="512" cy="110" r="2.5" fill="#38bdf8" />
+  </g>
+
+  <g class="orbit-3">
+    <circle cx="450" cy="110" r="82" fill="none" stroke="#0284c7" stroke-width="0.8" stroke-dasharray="4 6" />
+    <circle cx="450" cy="28" r="3" fill="#7dd3fc" />
+  </g>
+
+  <circle cx="450" cy="110" r="18" fill="#0284c7" stroke="#7dd3fc" stroke-width="2" class="core-pulse" filter="url(#neon)" />
+  <circle cx="450" cy="110" r="7" fill="#ffffff" />
+
+  <text x="155" y="114" text-anchor="middle" fill="#38bdf8" font-family="monospace" font-size="11" letter-spacing="2" opacity="0.7">AGENTIC_LOOP</text>
+  <text x="745" y="114" text-anchor="middle" fill="#38bdf8" font-family="monospace" font-size="11" letter-spacing="2" opacity="0.7">VECTOR_INDEX</text>
+</svg>
